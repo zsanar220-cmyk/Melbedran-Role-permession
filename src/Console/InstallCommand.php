@@ -49,14 +49,17 @@ class InstallCommand extends Command
             $this->call('migrate', ['--force' => true]);
         }
 
+        $prefix = trim((string) config('role-permession.ui.prefix', 'admin/roles'), '/');
+
         $this->newLine();
         $this->components->info('Melbedran-Role-permession installed.');
         $this->line('  1. Add HasRoles to your User model:');
         $this->line('     use Melbedran\\RolePermession\\Concerns\\HasRoles;');
         $this->line('  2. Ensure users.super_admin column exists (or change config).');
         $this->line('  3. Edit config/role-permession.php abilities catalog.');
+        $this->line("  4. Open UI: /{$prefix}  (super_admin or roles.* abilities)");
         if (! $this->option('migrate')) {
-            $this->line('  4. Run: php artisan migrate');
+            $this->line('  5. Run: php artisan migrate');
         }
         $this->line('  Remove later with: php artisan melbedran-role-permession:uninstall');
 

@@ -51,4 +51,16 @@ return [
         'canAll' => 'canAllAbility',
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Built-in admin UI (Blade)
+    |--------------------------------------------------------------------------
+    */
+    'ui' => [
+        'enabled' => true,
+        'prefix' => 'admin/roles',
+        'middleware' => ['web', 'auth'],
+        'route_name_prefix' => 'role-permession.',
+    ],
+
 ];

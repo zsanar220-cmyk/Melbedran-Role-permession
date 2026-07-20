@@ -106,6 +106,34 @@ Edit abilities in `config/role-permession.php`.
 
 ---
 
+## Admin UI (roles & abilities)
+
+After install, open:
+
+```
+/admin/roles
+```
+
+- List / create / edit / delete roles
+- Pick **Allow / Deny / Inherit** per ability
+- Assign roles to users at `/admin/roles/users`
+
+Access requires `auth` + `super_admin` **or** abilities like `roles.view`, `roles.create`, `roles.update`, `roles.delete`.
+
+Config (`config/role-permession.php`):
+
+```php
+'ui' => [
+    'enabled' => true,
+    'prefix' => 'admin/roles',
+    'middleware' => ['web', 'auth'],
+],
+```
+
+Set `'enabled' => false` to disable the UI routes.
+
+---
+
 ## Backend usage
 
 ```php
