@@ -1,0 +1,53 @@
+{
+    "name": "melbedran/role-permession",
+    "description": "Reusable Laravel roles & abilities (Gates, Blade, Vue/Inertia) with install/uninstall commands.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "roles",
+        "permissions",
+        "abilities",
+        "rbac",
+        "melbedran",
+        "blade",
+        "vue",
+        "inertia"
+    ],
+    "authors": [
+        {
+            "name": "Melbedran"
+        }
+    ],
+    "homepage": "https://github.com/Melbedran/Melbedran-Role-permession",
+    "support": {
+        "issues": "https://github.com/Melbedran/Melbedran-Role-permession/issues",
+        "source": "https://github.com/Melbedran/Melbedran-Role-permession"
+    },
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^11.0|^12.0",
+        "illuminate/database": "^11.0|^12.0",
+        "illuminate/auth": "^11.0|^12.0",
+        "illuminate/http": "^11.0|^12.0",
+        "illuminate/console": "^11.0|^12.0",
+        "illuminate/view": "^11.0|^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Melbedran\\RolePermession\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Melbedran\\RolePermession\\RolePermessionServiceProvider"
+            ],
+            "aliases": {
+                "RolePermession": "Melbedran\\RolePermession\\Facades\\RolePermession"
+            }
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

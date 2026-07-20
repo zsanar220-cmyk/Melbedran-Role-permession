@@ -1,0 +1,13 @@
+<?php
+
+/**
+ * Optional stub — copy the use line into your User model after install.
+ *
+ * use Melbedran\RolePermession\Concerns\HasRoles;
+ *
+ * class User extends Authenticatable
+ * {
+ *     use HasRoles;
+ * }
+ */
+
