@@ -16,7 +16,7 @@ Reusable Laravel **roles & abilities** package (Gates + Blade + Vue/Inertia), wi
 In the target project's root:
 
 ```bash
-composer config repositories.melbedran-role-permession vcs https://github.com/Melbedran/Melbedran-Role-permession.git
+composer config repositories.melbedran-role-permession vcs https://github.com/muhammed-bedran/Melbedran-Role-permession.git
 composer require melbedran/role-permession:^1.0
 ```
 
@@ -27,7 +27,7 @@ Or add to `composer.json`:
   "repositories": [
     {
       "type": "vcs",
-      "url": "https://github.com/Melbedran/Melbedran-Role-permession.git"
+      "url": "https://github.com/muhammed-bedran/Melbedran-Role-permession.git"
     }
   ],
   "require": {

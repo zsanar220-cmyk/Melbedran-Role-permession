@@ -19,10 +19,10 @@
             "name": "Melbedran"
         }
     ],
-    "homepage": "https://github.com/Melbedran/Melbedran-Role-permession",
+    "homepage": "https://github.com/muhammed-bedran/Melbedran-Role-permession",
     "support": {
-        "issues": "https://github.com/Melbedran/Melbedran-Role-permession/issues",
-        "source": "https://github.com/Melbedran/Melbedran-Role-permession"
+        "issues": "https://github.com/muhammed-bedran/Melbedran-Role-permession/issues",
+        "source": "https://github.com/muhammed-bedran/Melbedran-Role-permession"
     },
     "require": {
         "php": "^8.2",
