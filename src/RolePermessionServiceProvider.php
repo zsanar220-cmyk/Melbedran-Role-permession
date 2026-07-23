@@ -30,6 +30,14 @@ class RolePermessionServiceProvider extends ServiceProvider
         ], 'role-permession-migrations');
 
         $this->publishes([
+            __DIR__.'/../stubs/routes/role-permession.php' => base_path('routes/role-permession.php'),
+        ], 'role-permession-routes');
+
+        $this->publishes([
+            __DIR__.'/../stubs/controllers' => app_path('Http/Controllers/RolePermession'),
+        ], 'role-permession-controllers');
+
+        $this->publishes([
             __DIR__.'/../resources/js' => resource_path('js/vendor/melbedran-role-permession'),
         ], 'role-permession-js');
 
@@ -44,7 +52,13 @@ class RolePermessionServiceProvider extends ServiceProvider
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'role-permession');
 
         if (config('role-permession.ui.enabled', true)) {
-            $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
+            $publishedRoutes = base_path('routes/role-permession.php');
+
+            $this->loadRoutesFrom(
+                file_exists($publishedRoutes)
+                    ? $publishedRoutes
+                    : __DIR__.'/../routes/web.php'
+            );
         }
 
         if ($this->app->runningInConsole()) {

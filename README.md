@@ -72,9 +72,13 @@ php artisan melbedran-role-permession:install --force
 | Tag | Destination |
 |-----|-------------|
 | config | `config/role-permession.php` |
+| routes | `routes/role-permession.php` |
+| controllers | `app/Http/Controllers/RolePermession/*` |
 | migrations | `database/migrations/*mrp_*` |
 | views | `resources/views/vendor/role-permession` |
 | JS | `resources/js/vendor/melbedran-role-permession` |
+
+After install, routes & controllers live **inside your app** so you can edit them. The package still loads `routes/role-permession.php` automatically when it exists.
 
 ---
 

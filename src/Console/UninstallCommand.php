@@ -25,6 +25,8 @@ class UninstallCommand extends Command
         $this->components->info('Uninstalling Melbedran-Role-permession...');
 
         $this->deleteIfExists(config_path('role-permession.php'), 'config');
+        $this->deleteIfExists(base_path('routes/role-permession.php'), 'routes');
+        $this->deleteDirectoryIfExists(app_path('Http/Controllers/RolePermession'), 'controllers');
         $this->deleteDirectoryIfExists(resource_path('js/vendor/melbedran-role-permession'), 'JS assets');
         $this->deleteDirectoryIfExists(resource_path('views/vendor/role-permession'), 'views');
         $this->deletePublishedMigrations();

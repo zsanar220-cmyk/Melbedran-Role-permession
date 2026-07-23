@@ -11,7 +11,7 @@ class InstallCommand extends Command
                             {--migrate : Run migrations after publishing}
                             {--force : Overwrite existing published files}';
 
-    protected $description = 'Install Melbedran-Role-permession (publish config, migrations, views, JS)';
+    protected $description = 'Install Melbedran-Role-permession (config, migrations, routes, controllers, views, JS)';
 
     public function handle(): int
     {
@@ -19,29 +19,22 @@ class InstallCommand extends Command
 
         $this->components->info('Installing Melbedran-Role-permession...');
 
-        $this->call('vendor:publish', [
-            '--provider' => 'Melbedran\\RolePermession\\RolePermessionServiceProvider',
-            '--tag' => 'role-permession-config',
-            '--force' => $force,
-        ]);
+        $tags = [
+            'role-permession-config',
+            'role-permession-migrations',
+            'role-permession-routes',
+            'role-permession-controllers',
+            'role-permession-views',
+            'role-permession-js',
+        ];
 
-        $this->call('vendor:publish', [
-            '--provider' => 'Melbedran\\RolePermession\\RolePermessionServiceProvider',
-            '--tag' => 'role-permession-migrations',
-            '--force' => $force,
-        ]);
-
-        $this->call('vendor:publish', [
-            '--provider' => 'Melbedran\\RolePermession\\RolePermessionServiceProvider',
-            '--tag' => 'role-permession-views',
-            '--force' => $force,
-        ]);
-
-        $this->call('vendor:publish', [
-            '--provider' => 'Melbedran\\RolePermession\\RolePermessionServiceProvider',
-            '--tag' => 'role-permession-js',
-            '--force' => $force,
-        ]);
+        foreach ($tags as $tag) {
+            $this->call('vendor:publish', [
+                '--provider' => 'Melbedran\\RolePermession\\RolePermessionServiceProvider',
+                '--tag' => $tag,
+                '--force' => $force,
+            ]);
+        }
 
         $this->publishMarker();
 
@@ -53,11 +46,17 @@ class InstallCommand extends Command
 
         $this->newLine();
         $this->components->info('Melbedran-Role-permession installed.');
-        $this->line('  1. Add HasRoles to your User model:');
-        $this->line('     use Melbedran\\RolePermession\\Concerns\\HasRoles;');
+        $this->line('  Published into your app:');
+        $this->line('    - config/role-permession.php');
+        $this->line('    - routes/role-permession.php');
+        $this->line('    - app/Http/Controllers/RolePermession/*');
+        $this->line('    - resources/views/vendor/role-permession/*');
+        $this->line('    - resources/js/vendor/melbedran-role-permession/*');
+        $this->line('    - database/migrations/*mrp_*');
+        $this->line('  1. Add HasRoles to your User model.');
         $this->line('  2. Ensure users.super_admin column exists (or change config).');
         $this->line('  3. Edit config/role-permession.php abilities catalog.');
-        $this->line("  4. Open UI: /{$prefix}  (super_admin or roles.* abilities)");
+        $this->line("  4. Open UI: /{$prefix}");
         if (! $this->option('migrate')) {
             $this->line('  5. Run: php artisan migrate');
         }
@@ -77,6 +76,8 @@ class InstallCommand extends Command
             'installed_at' => now()->toIso8601String(),
             'published' => [
                 'config' => config_path('role-permession.php'),
+                'routes' => base_path('routes/role-permession.php'),
+                'controllers' => app_path('Http/Controllers/RolePermession'),
                 'js' => resource_path('js/vendor/melbedran-role-permession'),
                 'views' => resource_path('views/vendor/role-permession'),
                 'migrations_tag' => 'role-permession-migrations',
